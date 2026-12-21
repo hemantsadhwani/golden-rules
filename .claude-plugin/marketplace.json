@@ -1,0 +1,14 @@
+{
+  "name": "golden-rules",
+  "description": "The golden rules: one house standard for code, documents, screens and slides.",
+  "owner": {
+    "name": "Hemant Sadhwani"
+  },
+  "plugins": [
+    {
+      "name": "golden-rules",
+      "source": "./plugins/golden-rules",
+      "description": "One house standard for every piece of work: the dev cycle, readable Python, tests, debugging, frontend, documents, shipping and presentations."
+    }
+  ]
+}

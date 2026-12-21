@@ -1,0 +1,63 @@
+/* House design tokens. One accent (indigo), system fonts, light and dark.
+   Copy this block into a new project's main stylesheet and use the names, never the values.
+   The same colours are used for slides (deck-standard skill). */
+
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+  --background: #f7f8fa;
+  --foreground: #0e1220;
+  --card: #ffffff;
+  --card-foreground: #0e1220;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f3f7;
+  --muted: #f1f3f7;
+  --muted-foreground: #545b6c;
+  --accent: #eeedfd;
+  --accent-foreground: #312e81;
+  --border: #d5d9e2;
+  --ring: #4f46e5;
+  --good: #0f7a3a;
+  --bad: #c02a2a;
+  --warning: #8a5a00;
+  /* chart series, always in this order */
+  --series-1: #4f46e5;
+  --series-2: #d9601e;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0b0d13;
+  --foreground: #eceef4;
+  --card: #131722;
+  --card-foreground: #eceef4;
+  --primary: #a3a6ff;
+  --primary-foreground: #0b0c1d;
+  --secondary: #1a1f2c;
+  --muted: #1a1f2c;
+  --muted-foreground: #a3aabb;
+  --accent: #1d1f3d;
+  --accent-foreground: #d4d5ff;
+  --border: #2e3445;
+  --ring: #a3a6ff;
+  --good: #4ccb7f;
+  --bad: #ff8a80;
+  --warning: #f2c14e;
+  --series-1: #8b8cf8;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}

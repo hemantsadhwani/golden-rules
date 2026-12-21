@@ -1,0 +1,7 @@
+{
+  "name": "golden-rules",
+  "description": "One house standard for every piece of work: the dev cycle, readable Python, tests, debugging, frontend, documents, shipping and presentations.",
+  "author": {
+    "name": "Hemant Sadhwani"
+  }
+}

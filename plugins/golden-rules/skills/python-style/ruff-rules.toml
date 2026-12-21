@@ -1,0 +1,40 @@
+# The house ruff settings. Copy this into every project as `ruff.toml`,
+# or paste the same values under [tool.ruff] in pyproject.toml.
+# One file, the same in every project: that is what makes the code look alike.
+
+line-length = 110
+target-version = "py312"
+
+[lint]
+select = [
+    "E", "F",      # errors and unused names
+    "I",           # import order
+    "UP",          # modern syntax
+    "B",           # likely bugs
+    "SIM",         # simpler ways to write the same thing
+    "N",           # naming
+    "C90",         # too many branches in one function
+    "PLR0912",     # too many branches
+    "PLR0913",     # too many parameters
+    "PLR0915",     # too many statements
+    "BLE",         # `except Exception` with no reason
+    "T20",         # print() outside command-line entry points
+]
+# Exception names keep their plain form (NotSignedIn), so the "must end in Error" rule is off.
+ignore = ["N818"]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.pylint]
+max-args = 5
+max-branches = 12
+max-statements = 50
+
+[lint.per-file-ignores]
+# Tests may be long and may print.
+"tests/**" = ["PLR0915", "PLR0913", "T20", "C901"]
+"**/test_*.py" = ["PLR0915", "PLR0913", "T20", "C901"]
+# Command-line entry points may print.
+"**/__main__.py" = ["T20"]
+"**/cli.py" = ["T20"]
