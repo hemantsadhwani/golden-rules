@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -40,15 +41,32 @@ class ModuleInfo:
 
 
 def find_python_files(root: Path) -> list[Path]:
-    """Every .py file under root, skipping virtual environments and build folders."""
-    found = []
-    for path in sorted(root.rglob("*.py")):
-        folders = path.relative_to(root).parts[:-1]
-        skipped = any(f in SKIP_FOLDERS or f.startswith(".venv") or f.endswith(".egg-info")
-                      for f in folders)
-        if not skipped:
-            found.append(path)
-    return found
+    """Every .py file in the project: the files git tracks, else every file on disk.
+
+    Reading only tracked files makes the map the same on a laptop and in CI.
+    Sorting by the posix path string makes the order the same on Windows and Linux.
+    """
+    tracked = tracked_python_files(root)
+    candidates = tracked or list(root.rglob("*.py"))   # nothing tracked yet: read the disk
+    found = [path for path in candidates if not in_skipped_folder(path.relative_to(root))]
+    return sorted(found, key=lambda path: path.relative_to(root).as_posix())
+
+
+def tracked_python_files(root: Path) -> list[Path] | None:
+    """The .py files git tracks under root, or None when root is not in a git work tree."""
+    try:
+        result = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--", "*.py"],
+                                capture_output=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    names = result.stdout.decode("utf-8").split("\0")
+    return [root / name for name in names if name and (root / name).is_file()]
+
+
+def in_skipped_folder(relative: Path) -> bool:
+    """True when the file sits in a virtual environment, cache or build folder."""
+    return any(folder in SKIP_FOLDERS or folder.startswith(".venv") or folder.endswith(".egg-info")
+               for folder in relative.parts[:-1])
 
 
 def collect_functions(tree: ast.AST, prefix: str = "") -> list[FunctionInfo]:
