@@ -54,6 +54,18 @@ Run through this on the real page, not from the code.
 - **Motion.** Nothing essential depends on animation; reduced-motion is respected.
 - **States.** Loading, empty and error were each seen once.
 
+## The browser tool
+
+This plugin brings one browser tool, Chrome DevTools (`chrome-devtools`). Use it for the check above:
+
+- **Screens.** Open the page at desktop width and at 375 pixels; take the screenshots.
+- **Console.** A first visit shows no error.
+- **Network.** No request fails, and nothing loads from another site.
+- **Speed.** Record one performance trace of a first visit. Report its summary, never the raw trace: it is large.
+- **Slow network.** Load once on a slow network, to see the loading state.
+
+It opens its own Chrome with no sign-in. For a page behind sign-in, sign in once in that window.
+
 ## Proof
 
 Show a screenshot at desktop width and at 375 pixels, in light and in dark,

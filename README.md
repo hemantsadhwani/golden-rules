@@ -20,6 +20,17 @@ out the same way every time, whoever asks and whichever project it is.
 Only the one-line description of each skill is loaded at the start of a session.
 The full text of a skill loads when it is needed.
 
+## The standard tools
+
+The plugin also brings the MCP servers we use everywhere, so every project gets the same ones.
+
+| Tool | What it is for | Needs |
+|---|---|---|
+| `chrome-devtools` | Check a page as a first-time visitor: screenshots at each width, console, network, a speed trace, a slow network | Node 20.19 or later |
+
+A tool is either standard for every project, here, or added for one task and removed after.
+It is never set up in one project only. Each version is pinned; raise it here, for all projects at once.
+
 ## Install
 
 You need access to this repository with your normal git sign-in.
